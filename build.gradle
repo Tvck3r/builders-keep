@@ -27,7 +27,11 @@ sourceSets.main.resources {
 }
 
 repositories {
-    // Add here additional repositories if required by some of the dependencies below.
+    // ldtteam's maven: MineColonies, Structurize, BlockUI, Domum Ornamentum
+    maven {
+        url = 'https://ldtteam.jfrog.io/ldtteam/modding/'
+        content { includeGroup 'com.ldtteam' }
+    }
 }
 
 base {
@@ -117,8 +121,11 @@ configurations {
 
 dependencies {
     // MineColonies + Structurize (and the libs their classes reference), compile-time only.
-    // Pinned to the exact jars the ATMverse server runs; drop them in ./libs.
-    compileOnly fileTree(dir: 'libs', include: '*.jar')
+    // Versions in gradle.properties; keep them in step with the MineColonies release being targeted.
+    compileOnly("com.ldtteam:minecolonies:${minecolonies_version}") { transitive = false }
+    compileOnly("com.ldtteam:structurize:${structurize_version}") { transitive = false }
+    compileOnly("com.ldtteam:blockui:${blockui_version}") { transitive = false }
+    compileOnly("com.ldtteam:domum-ornamentum:${domum_version}") { transitive = false }
 }
 
 // This block of code expands all declared replace properties in the specified resource targets.

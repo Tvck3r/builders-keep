@@ -38,7 +38,7 @@ run/
 **/src/generated/**/.cache/
 repo/
 !**/src/**/repo/
-libs/
+libs/  # no longer used; deps come from ldtteam maven
 
 ### Test logs ###
 *.log

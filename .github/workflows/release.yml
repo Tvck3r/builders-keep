@@ -1,0 +1,43 @@
+# Push a tag like v0.3.0 (matching mod_version in gradle.properties) to build the jar, attach it to a
+# GitHub release, and upload it to CurseForge. CurseForge needs repository settings:
+#   variable CURSEFORGE_PROJECT_ID  (the numeric Project ID on the CurseForge project page)
+#   secret   CURSEFORGE_TOKEN       (https://legacy.curseforge.com/account/api-tokens)
+# Until the variable is set, only the GitHub release is made.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Check tag matches mod_version
+        run: |
+          version=$(grep '^mod_version=' gradle.properties | cut -d= -f2)
+          [ "v$version" = "$GITHUB_REF_NAME" ] || { echo "tag $GITHUB_REF_NAME != mod_version $version"; exit 1; }
+      - run: ./gradlew build
+      - uses: Kir-Antipov/mc-publish@v3.3
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          curseforge-id: ${{ vars.CURSEFORGE_PROJECT_ID }}
+          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
+          files: build/libs/builderkeep-*.jar
+          name: Builder's Keep ${{ github.ref_name }}
+          version: ${{ github.ref_name }}
+          version-type: beta
+          changelog-file: CHANGELOG.md
+          loaders: neoforge
+          game-versions: 1.21.1
+          java: 21
+          dependencies: minecolonies(required)

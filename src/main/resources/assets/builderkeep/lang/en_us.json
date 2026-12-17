@@ -1,5 +1,6 @@
 {
   "item.builderkeep.keep_wand": "Builder's Keep Wand",
   "message.builderkeep.kept": "Builders will keep this %s",
-  "message.builderkeep.released": "Builders may replace this %s again"
+  "message.builderkeep.released": "Builders may replace this %s again",
+  "message.builderkeep.no_permission": "You need \"Manage Huts\" permission in %s to do that"
 }
