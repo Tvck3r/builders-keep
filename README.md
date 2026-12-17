@@ -9,7 +9,7 @@ it with a mod such as FramedBlocks.
 ## Use
 - Craft the **Builder's Keep Wand** (shapeless: stick + gold ingot + paper).
 - Right-click a block to keep it; right-click again to release it.
-- Hold the wand to see kept blocks within 24 blocks (green sparkles).
+- Hold the wand to see kept blocks within 32 blocks (green outline, visible through walls).
 - Breaking a kept block releases it. A kept spot that becomes air is released automatically.
 
 ## How it works
